@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HMUNVFLZV8.ap.instacolor.picker"],
+        "components": [
+          { "/": "/p", "comment": "Palette link: colours travel in the #fragment" },
+          { "/": "/p/", "comment": "Same, with a trailing slash" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+:root {
+  color-scheme: dark;
+  --base: #0E0E0E;
+  --surface: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #FFFFFF;
+  --muted: rgba(255, 255, 255, 0.65);
+  --accent: #B866FF;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 20px calc(48px + env(safe-area-inset-bottom));
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(120% 70% at 50% 0%, #2E0F66 0%, #120533 45%, var(--base) 100%) fixed;
+}
+
+.card { width: 100%; max-width: 440px; }
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 { margin: 0 0 20px; font-size: 28px; line-height: 1.2; }
+
+.muted { color: var(--muted); }
+.small { font-size: 14px; text-align: center; }
+
+.stripes {
+  display: flex;
+  height: 140px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.stripes span { flex: 1; }
+
+.colors { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+
+.color {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.swatch { width: 20px; height: 40px; border-radius: 10px; flex: none; }
+.hex { flex: 1; font: 500 17px ui-monospace, "SF Mono", Menlo, monospace; }
+
+.copy {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+
+.actions { display: grid; gap: 10px; margin-top: 28px; }
+
+.button {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+}
+.button.primary { background: var(--accent); color: #000; }

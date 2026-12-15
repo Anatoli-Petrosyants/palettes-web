@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shared Palette · Palettes</title>
+  <meta name="description" content="Someone shared a colour palette with you. Copy the colours or open them in Palettes.">
+  <meta name="theme-color" content="#0E0E0E">
+  <meta name="apple-itunes-app" content="app-id=6739775678">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Palettes">
+  <meta property="og:title" content="A palette for you">
+  <meta property="og:description" content="Open these colours in Palettes, or copy their HEX codes.">
+  <meta property="og:image" content="https://palettes.anatolipetrosyants.dev/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Palettes</p>
+
+    <section id="palette" hidden>
+      <h1>A palette for you</h1>
+      <div id="stripes" class="stripes" role="img" aria-label="Palette colours"></div>
+      <ul id="colors" class="colors"></ul>
+    </section>
+
+    <section id="invalid" hidden>
+      <h1>This link doesn’t contain a valid palette</h1>
+      <p class="muted">Ask the sender to share it again from Palettes.</p>
+    </section>
+
+    <div class="actions">
+      <a class="button primary" href="https://apps.apple.com/app/id6739775678">Get Palettes</a>
+      <a id="open" class="button" href="palettes://p" hidden>Open in app</a>
+    </div>
+    <p id="hint" class="muted small" hidden>Just installed? Tap the link again to open the palette.</p>
+  </main>
+
+  <template id="row">
+    <li class="color">
+      <span class="swatch"></span>
+      <span class="hex"></span>
+      <button type="button" class="copy">Copy</button>
+    </li>
+  </template>
+
+  <script>
+    // Same rules as the app's PaletteLink parser: format version 1, 1–64 colours,
+    // each exactly six hex digits. One bad value rejects the whole link.
+    (function () {
+      var MAX_COLORS = 64;
+      var HEX = /^[0-9A-Fa-f]{6}$/;
+
+      function parse(fragment) {
+        var params = new URLSearchParams(fragment.replace(/^#/, ""));
+        if (params.get("v") !== "1") return null;
+        var raw = params.get("c");
+        if (!raw) return null;
+        var parts = raw.split("-");
+        if (parts.length < 1 || parts.length > MAX_COLORS) return null;
+        for (var i = 0; i < parts.length; i++) {
+          if (!HEX.test(parts[i])) return null;
+        }
+        return parts.map(function (p) { return "#" + p.toUpperCase(); });
+      }
+
+      var colors = parse(window.location.hash);
+      if (!colors) {
+        document.getElementById("invalid").hidden = false;
+        return;
+      }
+
+      document.getElementById("palette").hidden = false;
+      document.getElementById("hint").hidden = false;
+      var open = document.getElementById("open");
+      open.href = "palettes://p" + window.location.hash;
+      open.hidden = false;
+
+      var stripes = document.getElementById("stripes");
+      var list = document.getElementById("colors");
+      var template = document.getElementById("row");
+
+      colors.forEach(function (hex) {
+        var stripe = document.createElement("span");
+        stripe.style.backgroundColor = hex;
+        stripes.appendChild(stripe);
+
+        var row = template.content.firstElementChild.cloneNode(true);
+        row.querySelector(".swatch").style.backgroundColor = hex;
+        row.querySelector(".hex").textContent = hex;
+        var button = row.querySelector(".copy");
+        button.setAttribute("aria-label", "Copy " + hex);
+        button.addEventListener("click", function () {
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(hex).then(function () {
+            button.textContent = "Copied";
+            setTimeout(function () { button.textContent = "Copy"; }, 1500);
+          });
+        });
+        list.appendChild(row);
+      });
+    })();
+  </script>
+</body>
+</html>
