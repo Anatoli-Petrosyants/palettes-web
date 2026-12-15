@@ -1,4 +1,4 @@
-# palettes-web
+# palettes-web — Palettes Lab
 
 Static site for **palettes.anatolipetrosyants.dev**, served by GitHub Pages.
 
