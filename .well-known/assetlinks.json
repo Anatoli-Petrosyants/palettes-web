@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ap.instacolor.picker",
+      "sha256_cert_fingerprints": ["12:DD:A5:4C:76:6D:82:6F:76:D8:29:0A:B2:D0:65:71:16:F5:3C:73:84:D3:80:5E:FD:F4:A2:21:AB:7B:60:65"]
+    }
+  }
+]
